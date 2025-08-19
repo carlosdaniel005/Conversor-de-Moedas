@@ -15,7 +15,7 @@ import com.google.gson.JsonParser;
 
 public class Main {
 
-    // ---------- Serviço simples de conversão usando a API Frankfurter ----------
+    // API Frankfurter
     static class CurrencyConverterService {
         private static final String API_BASE = "https://api.frankfurter.dev/v1";
         private final HttpClient http = HttpClient.newHttpClient();
@@ -36,7 +36,7 @@ public class Main {
                 supported = map;
                 return supported;
             } catch (Exception e) {
-                // Se falhar, retorna um conjunto mínimo para não travar o app
+               
                 supported = new TreeMap<>();
                 supported.put("USD", "US Dollar");
                 supported.put("EUR", "Euro");
@@ -80,7 +80,7 @@ public class Main {
         }
     }
 
-    // ---------- DTO do resultado ----------
+    
     static class ConversionResult {
         final String from, to, date;
         final double amount, rate, result;
@@ -99,7 +99,7 @@ public class Main {
         }
     }
 
-    // ---------- Aplicação Console ----------
+   
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         CurrencyConverterService service = new CurrencyConverterService();
@@ -111,14 +111,14 @@ public class Main {
         opcoes.put(4, new String[]{"BRL", "EUR"});
         opcoes.put(5, new String[]{"USD", "EUR"});
         opcoes.put(6, new String[]{"EUR", "USD"});
-        // 7 = Par personalizado
+        
 
         System.out.println("=== CONVERSOR DE MOEDAS ===");
         System.out.println("Fonte de dados: Frankfurter (ECB) – sem API key.\n");
 
         while (true) {
             try {
-                // MENU
+             
                 System.out.println("Escolha uma opção:");
                 for (Map.Entry<Integer, String[]> e : opcoes.entrySet()) {
                     System.out.printf("%d) %s -> %s%n", e.getKey(), e.getValue()[0], e.getValue()[1]);
@@ -136,7 +136,7 @@ public class Main {
 
                 String from, to;
                 if (escolha == 7) {
-                    // Mostrar algumas moedas suportadas
+                    
                     Map<String, String> supported = service.getSupportedCurrencies();
                     System.out.println("\nAlgumas moedas suportadas (código -> nome):");
                     supported.entrySet().stream().limit(20).forEach(e ->
@@ -157,7 +157,7 @@ public class Main {
 
                 double amount = lerValor(sc, "Valor a converter (use . ou ,): ");
 
-                // Conversão
+             
                 ConversionResult res = service.convert(from, to, amount);
                 System.out.println("\n" + res + "\n");
             } catch (NumberFormatException nfe) {
